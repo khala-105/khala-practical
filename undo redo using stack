@@ -1,3 +1,11 @@
+Problem:Implementing a real-time undo/redo system for a text editing application using a Stack data
+structure. The system should support the following operations:
+• Make a Change: A new change to the document is made.
+• Undo Action: Revert the most recent change and store it for potential redo.
+• Redo Action: Reapply the most recently undone action.
+• Display Document State: Show the current state of the document after undoing or
+redoing an action
+
 #undo redo using stack
 MAX = 5
 undo_stack = []     # changes made so far
