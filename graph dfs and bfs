@@ -1,8 +1,8 @@
-Problem Statement: Beginning with an empty binary search tree, Construct binary search tree by inserting the values in the order given. After order given. After constructing a binary search tree perform following operations:
-i. Insert new value
-ii.Display BST
-iii. Delete a value
-iv. Search a value
+Problem Statement:Justify the storage representation used. Consider a particular area in your city. 
+Note the popular locations A, B, C... in that area. Assume these locations represent nodes of a graph. 
+If there is a route between two locations, it is represented as connections between nodes.
+Find out the sequence in which you will visit these locations, starting from (say A) using (i) BFS and (ii) DFS.
+Represent a given graph using an adjacency matrix to perform DFS and an adjacency list to perform BFS.
 
 n = int(input("Number of locations: "))
 e = int(input("Number of routes: "))
