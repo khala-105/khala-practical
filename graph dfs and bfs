@@ -1,0 +1,52 @@
+n = int(input("Number of locations: "))
+e = int(input("Number of routes: "))
+
+matrix = [[0] * n for _ in range(n)]     # adjacency matrix (for DFS)
+adj = [[] for _ in range(n)]             # adjacency list (for BFS)
+
+print("Enter each route as two letters, e.g. A B")
+for _ in range(e):
+    a, b = input().upper().split()
+    i, j = ord(a) - 65, ord(b) - 65      # A=0, B=1, C=2 ...
+    matrix[i][j] = matrix[j][i] = 1      # undirected: both ways
+    adj[i].append(j)
+    adj[j].append(i)
+
+def dfs(start):                          # uses a STACK
+    stack = [start]
+    visited = [False] * n
+    while stack:
+        v = stack.pop()
+        if not visited[v]:
+            visited[v] = True
+            print(chr(65 + v), end=" ")
+            for u in range(n - 1, -1, -1):          # check matrix row
+                if matrix[v][u] == 1 and not visited[u]:
+                    stack.append(u)
+
+def bfs(start):                          # uses a QUEUE
+    queue = [start]
+    visited = [False] * n
+    visited[start] = True
+    while queue:
+        v = queue.pop(0)                 # remove from front
+        print(chr(65 + v), end=" ")
+        for u in adj[v]:                 # check adjacency list
+            if not visited[u]:
+                visited[u] = True
+                queue.append(u)
+
+print("\nAdjacency Matrix:")
+for row in matrix:
+    print(row)
+
+print("Adjacency List:")
+for i in range(n):
+    print(chr(65 + i), "->", [chr(65 + x) for x in adj[i]])
+
+s = ord(input("\nStart location: ").upper()) - 65
+print("DFS:", end=" ")
+dfs(s)
+print("\nBFS:", end=" ")
+bfs(s)
+print()
