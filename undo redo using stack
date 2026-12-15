@@ -1,0 +1,53 @@
+#undo redo using stack
+MAX = 5
+undo_stack = []     # changes made so far
+redo_stack = []     # changes that were undone
+
+def push(stack, item):
+    if len(stack) == MAX:
+        print("STACK OVERFLOW")
+        return False
+    stack.append(item)           # top = last element
+    return True
+
+def pop(stack):
+    if len(stack) == 0:
+        print("STACK UNDERFLOW")
+        return None
+    return stack.pop()           # removes the top element
+
+def make_change(text):
+    if push(undo_stack, text):
+        redo_stack.clear()       # a new change ends the redo history
+        print("Change made:", text)
+
+def undo():
+    item = pop(undo_stack)
+    if item is not None:
+        push(redo_stack, item)   # store it for redo
+        print("Undone:", item)
+
+def redo():
+    item = pop(redo_stack)
+    if item is not None:
+        push(undo_stack, item)
+        print("Redone:", item)
+
+def display():
+    print("Document:", " ".join(undo_stack))
+
+while True:
+    print("\n1.Change 2.Undo 3.Redo 4.Display 5.Exit")
+    ch = input("Enter choice: ")
+    if ch == "1":
+        make_change(input("Enter text: "))
+    elif ch == "2":
+        undo()
+    elif ch == "3":
+        redo()
+    elif ch == "4":
+        display()
+    elif ch == "5":
+        break
+    else:
+        print("Invalid choice")
