@@ -1,3 +1,9 @@
+Problem Statement: Beginning with an empty binary search tree, Construct binary search tree by inserting the values in the order given. After order given. After constructing a binary search tree perform following operations:
+i. Insert new value
+ii.Display BST
+iii. Delete a value
+iv. Search a value
+
 #binary search tree
 class Node:                        # one box of the tree
     def __init__(self, key):
