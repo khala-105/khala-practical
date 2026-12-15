@@ -1,3 +1,10 @@
+Design and implement a hash table of fixed size. Use the division method for the hash function and resolve collisions using linear probing. Allow the user to perform the following
+operations:
+• Insert a key
+• Search for a key
+• Delete a key
+• Display the table
+
 #hash table linear probing
 M = 7                      # table size (same as the PDF example)
 EMPTY = None
