@@ -1,0 +1,53 @@
+#hash table linear probing
+M = 7                      # table size (same as the PDF example)
+EMPTY = None
+DELETED = "DELETED"
+HT = [EMPTY] * M
+
+def insert(key):
+    index = key % M
+    for i in range(M):                       # i = 0, 1, 2, ...
+        pos = (index + i) % M                # wraps around the end
+        if HT[pos] == EMPTY or HT[pos] == DELETED:
+            HT[pos] = key
+            print("Key inserted at", pos)
+            return
+    print("Hash table is full")
+
+def search(key):
+    index = key % M
+    for i in range(M):
+        pos = (index + i) % M
+        if HT[pos] == key:
+            print("Key found at", pos)
+            return pos
+        if HT[pos] == EMPTY:                 # empty slot: key cannot be further
+            break
+    print("Key not found")
+    return -1
+
+def delete(key):
+    pos = search(key)
+    if pos != -1:
+        HT[pos] = DELETED                    # mark deleted, don't make it empty
+        print("Deleted successfully")
+
+def display():
+    for i in range(M):
+        print(i, ":", HT[i])
+
+while True:
+    print("\n1.Insert 2.Search 3.Delete 4.Display 5.Exit")
+    ch = input("Enter choice: ")
+    if ch == "1":
+        insert(int(input("Key: ")))
+    elif ch == "2":
+        search(int(input("Key: ")))
+    elif ch == "3":
+        delete(int(input("Key: ")))
+    elif ch == "4":
+        display()
+    elif ch == "5":
+        break
+    else:
+        print("Invalid choice")
