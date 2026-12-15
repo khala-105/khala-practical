@@ -1,3 +1,8 @@
+Problem Statement: Implement a hash table of size 10 and use the division method as a hashfunction.
+In case of a collision, use chaining. Implement the following operations: • Insert (key): Insert key-value pairs into the hash table.
+⚫ Search (key): Search for the value associated with a given key.
+⚫ Delete (key): Delete a key-value pair from the hash table
+
 #division and chaining
 SIZE = 10
 table = [[] for _ in range(SIZE)]   # each index holds a list (chain)
