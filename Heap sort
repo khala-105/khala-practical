@@ -1,0 +1,38 @@
+
+def heapify(a, n, i):
+    largest = i
+    l = 2 * i + 1
+    r = 2 * i + 2
+
+    if l < n and a[l] > a[largest]:
+        largest = l
+
+    if r < n and a[r] > a[largest]:
+        largest = r
+
+    if largest != i:
+        a[i], a[largest] = a[largest], a[i]
+        heapify(a, n, largest)
+
+
+def heap_sort(a):
+    n = len(a)
+
+    # Build Max Heap
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(a, n, i)
+
+    # Extract elements one by one
+    for i in range(n - 1, 0, -1):
+        a[0], a[i] = a[i], a[0]
+        heapify(a, i, 0)
+
+
+# Main program
+a = [45, 12, 89, 33, 7, 61, 24]
+
+print("Original:", a)
+
+heap_sort(a)
+
+print("Sorted:", a)
