@@ -1,0 +1,91 @@
+
+class Node:
+    def __init__(self, key):
+        self.key = key
+        self.left = None
+        self.right = None
+
+
+def insert(root, key):
+    if root is None:
+        return Node(key)
+
+    if key < root.key:
+        root.left = insert(root.left, key)
+    elif key > root.key:
+        root.right = insert(root.right, key)
+    else:
+        print("Duplicate ignored:", key)
+
+    return root
+
+
+def search(root, key):
+    if root is None or root.key == key:
+        return root
+
+    if key < root.key:
+        return search(root.left, key)
+    else:
+        return search(root.right, key)
+
+
+def inorder(root):
+    if root:
+        inorder(root.left)
+        print(root.key, end=" ")
+        inorder(root.right)
+
+
+def preorder(root):
+    if root:
+        print(root.key, end=" ")
+        preorder(root.left)
+        preorder(root.right)
+
+
+def postorder(root):
+    if root:
+        postorder(root.left)
+        postorder(root.right)
+        print(root.key, end=" ")
+
+
+def height(root):
+    if root is None:
+        return 0
+    return 1 + max(height(root.left), height(root.right))
+
+
+def mirror(root):
+    if root:
+        root.left, root.right = root.right, root.left
+        mirror(root.left)
+        mirror(root.right)
+
+
+# Main program
+root = None
+
+for x in [50, 30, 70, 20, 40, 60, 80, 30]:
+    root = insert(root, x)
+
+print("Inorder:", end=" ")
+inorder(root)
+
+print("\nPreorder:", end=" ")
+preorder(root)
+
+print("\nPostorder:", end=" ")
+postorder(root)
+
+print("\nHeight:", height(root))
+
+print("\nSearch 60:", "Found" if search(root, 60) else "Not Found")
+
+mirror(root)
+
+print("Mirror inorder:", end=" ")
+inorder(root)
+
+print()
