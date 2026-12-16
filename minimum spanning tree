@@ -1,0 +1,75 @@
+
+# Kruskal and Prim - Python
+
+edges = [
+    (2, 'A', 'B'),
+    (3, 'A', 'C'),
+    (1, 'B', 'C'),
+    (4, 'B', 'D'),
+    (5, 'C', 'D'),
+    (6, 'C', 'E'),
+    (7, 'D', 'E')
+]
+
+vertices = set()
+
+for w, u, v in edges:
+    vertices.update([u, v])
+
+
+# Kruskal's Algorithm
+
+parent = {v: v for v in vertices}
+
+
+def find(x):
+    while parent[x] != x:
+        parent[x] = parent[parent[x]]
+        x = parent[x]
+    return x
+
+
+mst = []
+total = 0
+
+for w, u, v in sorted(edges):
+    ru, rv = find(u), find(v)
+
+    if ru != rv:
+        parent[ru] = rv
+        mst.append((u, v, w))
+        total += w
+
+print("Kruskal MST:", mst)
+print("Total weight:", total)
+
+
+# Prim's Algorithm
+
+adj = {v: [] for v in vertices}
+
+for w, u, v in edges:
+    adj[u].append((w, v))
+    adj[v].append((w, u))
+
+
+visited = {'A'}
+mst2 = []
+total2 = 0
+
+while len(visited) < len(vertices):
+    choices = [
+        (w, u, v)
+        for u in visited
+        for w, v in adj[u]
+        if v not in visited
+    ]
+
+    w, u, v = min(choices)
+
+    visited.add(v)
+    mst2.append((u, v, w))
+    total2 += w
+
+print("Prim MST:", mst2)
+print("Total weight:", total2)
