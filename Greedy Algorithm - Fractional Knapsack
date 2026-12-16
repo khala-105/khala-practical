@@ -1,0 +1,31 @@
+
+def fractional_knapsack(items, capacity):
+    # Sort items by profit-to-weight ratio
+    items = sorted(items, key=lambda x: x[1] / x[0], reverse=True)
+
+    profit = 0
+
+    for weight, value, name in items:
+        if capacity == 0:
+            break
+
+        take = min(weight, capacity)
+
+        profit += take * (value / weight)
+        capacity -= take
+
+        print(name, "taken:", take, "kg")
+
+    return profit
+
+
+# (weight, profit, name)
+items = [
+    (10, 60, "Parcel A"),
+    (20, 100, "Parcel B"),
+    (30, 120, "Parcel C")
+]
+
+capacity = 50
+
+print("Maximum profit:", fractional_knapsack(items, capacity))
