@@ -1,0 +1,43 @@
+
+def merge_sort(orders):
+    if len(orders) <= 1:
+        return orders
+
+    mid = len(orders) // 2
+
+    left = merge_sort(orders[:mid])
+    right = merge_sort(orders[mid:])
+
+    result = []
+    i = j = 0
+
+    # Merge two sorted lists
+    while i < len(left) and j < len(right):
+        if left[i][1] <= right[j][1]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+    result.extend(left[i:])
+    result.extend(right[j:])
+
+    return result
+
+
+# Main program
+orders = [
+    ("O101", 45),
+    ("O102", 20),
+    ("O103", 60),
+    ("O104", 15),
+    ("O105", 30)
+]
+
+sorted_orders = merge_sort(orders)
+
+print("Orders by delivery time:")
+
+for order, time in sorted_orders:
+    print(order, "->", time, "minutes")
